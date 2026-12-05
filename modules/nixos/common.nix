@@ -82,6 +82,15 @@
     age
   ];
 
+  system.activationScripts.activation-diff = {
+    supportsDryActivation = true;
+    text = ''
+      if [[ -e /run/current-system ]]; then
+        ${lib.getExe pkgs.dix} diff /run/current-system "$systemConfig"
+      fi
+    '';
+  };
+
   # This option defines the first version of NixOS you have installed on this
   # particular machine, and is used to maintain compatibility with application
   # data (e.g. databases) created on older NixOS versions.

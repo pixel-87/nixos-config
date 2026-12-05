@@ -19,7 +19,6 @@
         inherit system;
         config = {
           allowUnfree = true;
-          allowAliases = false;
         };
         overlays = [ ];
       };
