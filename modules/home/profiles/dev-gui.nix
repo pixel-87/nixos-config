@@ -8,6 +8,6 @@
 
   home.packages = with pkgs; [
     vscode
-    libreoffice-qt6
+    libreoffice-qt
   ];
 }
