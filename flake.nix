@@ -49,15 +49,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    hyprland = {
-      url = "github:hyprwm/Hyprland";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        systems.follows = "systems";
-        pre-commit-hooks.follows = "git-hooks";
-      };
-    };
-
     firefox-addons = {
       url = "gitlab:rycee/nur-expressions";
       flake = false;
@@ -66,7 +57,6 @@
       url = "github:nix-community/lanzaboote";
       inputs = {
         nixpkgs.follows = "nixpkgs";
-        pre-commit.follows = "hyprland/pre-commit-hooks";
       };
     };
 
