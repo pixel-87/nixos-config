@@ -10,6 +10,8 @@ in
 {
   imports = [ inputs.zen-browser.homeModules.default ];
 
+  stylix.targets.zen-browser.profileNames = [ "pixel" ];
+
   programs.zen-browser = {
     enable = true;
 
@@ -20,7 +22,7 @@ in
         consent-o-matic
         privacy-badger
         proton-pass
-        return-youtube-dislike
+        return-youtube-dislikes
         sponsorblock
       ];
 

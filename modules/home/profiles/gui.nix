@@ -1,7 +1,6 @@
 {
   lib,
   pkgs,
-  inputs,
   ...
 }:
 
@@ -10,6 +9,7 @@
     ./dev-gui.nix
     ../font.nix
     ../firefox.nix
+    ../zen-browser.nix
     ../noctalia.nix
     ../hyprland/hyprland.nix
   ];
@@ -38,7 +38,6 @@
       wireplumber
       openssh
       obsidian
-      inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
       # Screenshot tools
       grim
       slurp
@@ -103,8 +102,6 @@
   };
 
   programs = {
-    firefox.enable = true;
-
     kitty = {
       enable = true;
       enableGitIntegration = true;
