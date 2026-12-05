@@ -33,8 +33,6 @@
     linux-builder.enable = true;
   };
 
-  nixpkgs.config.allowUnfree = true;
-
   # This option defines the first nix-darwin release used on this machine.
   # Set it once on install and never change it afterwards.
   system.stateVersion = 7;

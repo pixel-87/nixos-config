@@ -8,8 +8,19 @@
   ];
 
   perSystem =
-    { pkgs, config, ... }:
     {
+      pkgs,
+      config,
+      system,
+      ...
+    }:
+    {
+      _module.args.pkgs = import inputs.nixpkgs {
+        inherit system;
+        config.allowUnfree = true;
+        overlays = [ ];
+      };
+
       treefmt = {
         projectRootFile = "flake.nix";
 

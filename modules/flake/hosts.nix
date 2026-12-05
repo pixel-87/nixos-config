@@ -2,6 +2,7 @@
   self,
   inputs,
   lib,
+  withSystem,
   ...
 }:
 
@@ -29,28 +30,39 @@ let
         else
           inputs.home-manager.nixosModules.home-manager;
     in
-    evalSystem {
-      inherit system;
-      specialArgs = { inherit inputs self; };
+    withSystem system (
+      { pkgs, ... }:
+      evalSystem {
+        specialArgs = { inherit inputs self; };
 
-      modules = [
-        ../../modules/${class}/common.nix
-        ../../hosts/${name}
-        homeManagerModule
-        {
-          home-manager = {
-            useGlobalPkgs = true;
-            useUserPackages = true;
-            extraSpecialArgs = { inherit inputs; };
-            backupFileExtension = "hm-backup";
-            users.${username}.imports = [
-              ../../modules/home/common.nix
-              ../../hosts/${name}/home.nix
-            ];
-          };
-        }
-      ];
-    };
+        modules = [
+          { nixpkgs.pkgs = pkgs; }
+        ]
+        ++ lib.optionals (!isDarwin) [
+          inputs.nixpkgs.nixosModules.readOnlyPkgs
+        ]
+        ++ lib.optionals isDarwin [
+          { users.users.${username}.home = lib.mkDefault "/Users/${username}"; }
+        ]
+        ++ [
+          ../../modules/${class}/common.nix
+          ../../hosts/${name}
+          homeManagerModule
+          {
+            home-manager = {
+              useGlobalPkgs = true;
+              useUserPackages = true;
+              extraSpecialArgs = { inherit inputs; };
+              backupFileExtension = "hm-backup";
+              users.${username}.imports = [
+                ../../modules/home/common.nix
+                ../../hosts/${name}/home.nix
+              ];
+            };
+          }
+        ];
+      }
+    );
 
   # arch is the CPU part of the system string; class selects the eval function
   # and the modules/<class> directory; username selects the Home Manager
