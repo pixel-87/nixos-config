@@ -116,22 +116,6 @@
         "type": "github"
       }
     },
-    "elephant-goldfish-model": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1795625569,
-        "narHash": "sha256-USXN9QG3K5N9YQy0ef7tWYFjNNXIHFh4Crzlrq7GkOs=",
-        "owner": "google",
-        "repo": "elephant-goldfish-model",
-        "rev": "46933754e63c0424daa9c270d7e0734245d79560",
-        "type": "github"
-      },
-      "original": {
-        "owner": "google",
-        "repo": "elephant-goldfish-model",
-        "type": "github"
-      }
-    },
     "firefox-addons": {
       "flake": false,
       "locked": {
@@ -750,7 +734,6 @@
     },
     "root": {
       "inputs": {
-        "elephant-goldfish-model": "elephant-goldfish-model",
         "firefox-addons": "firefox-addons",
         "flake-parts": "flake-parts",
         "git-hooks": "git-hooks",
