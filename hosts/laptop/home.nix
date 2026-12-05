@@ -21,6 +21,5 @@
       plugins = [ "opencode-gemini-auth@latest" ];
     };
 
-    egm.enable = true;
   };
 }

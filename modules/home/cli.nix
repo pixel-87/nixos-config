@@ -71,6 +71,7 @@ in
         dust # Graphical disk usage (du alternative)
         procs # Modern process viewer (ps alternative)
         tldr # Simplified man pages
+        antigravity-cli
       ];
 
       # --- Aliases ---

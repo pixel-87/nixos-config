@@ -12,7 +12,6 @@
     ../firefox.nix
     ../noctalia.nix
     ../hyprland/hyprland.nix
-    inputs.noctalia-shell.homeModules.default
   ];
 
   myModules.hyprland.enable = true;
