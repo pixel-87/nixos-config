@@ -63,23 +63,12 @@ in
           style = "purple bold";
         };
 
-        aws = {
+        aws.disabled = true;
+
+        env_var.AWS_PROFILE = {
           symbol = " ";
-          format = "[$symbol($profile )(\\($region\\) )]($style)";
+          format = "[$symbol$env_value]($style) ";
           style = "yellow bold";
-        };
-
-        direnv = {
-          disabled = false;
-          symbol = "󰌪 ";
-          format = "[$symbol$loaded]($style) ";
-          style = "yellow bold";
-        };
-
-        cmd_duration = {
-          min_time = 2000;
-          format = "[󱦟 $duration]($style) ";
-          style = "yellow";
         };
 
         custom.ansible = {
