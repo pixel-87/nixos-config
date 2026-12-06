@@ -1,8 +1,13 @@
 { lib, config, ... }:
 let
-  inherit (lib) concatStrings;
+  inherit (lib.strings) concatStrings;
 
   cfg = config.myModules.starship;
+
+  fmt = symbol: {
+    inherit symbol;
+    format = "[$symbol ]($style)";
+  };
 in
 {
   options.myModules.starship = {
@@ -17,160 +22,134 @@ in
         add_newline = true;
         format = concatStrings [
           "[╭╴](238)$os"
-          "$username"
-          "$hostname"
-          "$directory"
-          "$git_branch"
-          "$git_status"
-          "$package"
-          "$python"
-          "$nodejs"
-          "$lua"
-          "$rust"
-          "$java"
-          "$c"
-          "$golang"
-          "$nix_shell"
-          "$docker_context"
-          "$container"
-          "\n[╰─](237)$character"
+          "$all[╰─](237) "
         ];
 
-        character = {
-          success_symbol = "";
-          error_symbol = "";
+        character.disabled = true;
+        battery.disabled = true;
+        gcloud.disabled = true;
+
+        container = fmt "";
+        python = fmt "";
+        nodejs = fmt "";
+        lua = fmt "";
+        rust = fmt "";
+        java = fmt "";
+        c = fmt "";
+        cpp = (fmt "") // {
+          disabled = false;
+        };
+        golang = fmt "";
+        docker_context = fmt "";
+        nix_shell = fmt "";
+        helm = fmt "";
+
+        kubernetes = {
+          disabled = false;
+          symbol = "󱃾 ";
+          format = "[$symbol$context( \\($namespace\\))]($style) ";
+          style = "cyan bold";
+          contexts = [
+            {
+              context_pattern = "arn:aws:eks:.*:cluster/(?P<cluster>.*)";
+              context_alias = "$cluster";
+            }
+          ];
+        };
+
+        terraform = {
+          symbol = "󱁢 ";
+          format = "[$symbol$workspace]($style) ";
+          style = "purple bold";
+        };
+
+        aws = {
+          symbol = " ";
+          format = "[$symbol($profile )(\\($region\\) )]($style)";
+          style = "yellow bold";
+        };
+
+        direnv = {
+          disabled = false;
+          symbol = "󰌪 ";
+          format = "[$symbol$loaded]($style) ";
+          style = "yellow bold";
+        };
+
+        cmd_duration = {
+          min_time = 2000;
+          format = "[󱦟 $duration]($style) ";
+          style = "yellow";
+        };
+
+        custom.ansible = {
+          detect_files = [
+            "ansible.cfg"
+            "playbook.yml"
+            "playbook.yaml"
+            "site.yml"
+            "site.yaml"
+          ];
+          symbol = "󱂚 ";
+          format = "[$symbol]($style)";
+          style = "red bold";
         };
 
         username = {
           style_user = "white";
           style_root = "black";
-          format = "[$user]($style)";
+          format = "[$user]($style) ";
           show_always = true;
         };
 
-        hostname = {
-          ssh_only = false;
-          format = "@[$hostname]($style) ";
-          style = "bold white";
-        };
-
         directory = {
-          style = "bold blue";
           truncation_length = 3;
           truncation_symbol = "…/";
-          home_symbol = "~";
+          home_symbol = " ";
           read_only_style = "197";
-          read_only = " 🔒";
-          format = "[$path]($style)[$read_only]($read_only_style) ";
+          read_only = " 󰌾";
+          format = "at [$path]($style)[$read_only]($read_only_style) ";
 
           substitutions = {
-            "Documents" = "📄 Documents";
-            "Downloads" = "📥 Downloads";
-            "Music" = "🎵 Music";
-            "Pictures" = "🖼️ Pictures";
-            "Videos" = "🎬 Videos";
-            "code" = "💻 code";
-            ".config" = "⚙️ .config";
+            "Documents" = "󰈙 Documents";
+            "Downloads" = " Downloads";
+            "Music" = " Music";
+            "Pictures" = " Pictures";
+            "Videos" = " Videos";
+            "code" = " code";
+            ".config" = " .config";
           };
         };
 
         os = {
+          disabled = false;
           style = "bold white";
           format = "[$symbol]($style)";
 
           symbols = {
-            Arch = "";
-            Artix = "";
-            Debian = "";
-            EndeavourOS = "";
-            Fedora = "";
-            NixOS = "";
-            openSUSE = "";
-            SUSE = "";
-            Ubuntu = "";
-            Raspbian = "";
-            Gentoo = "";
-            CentOS = "";
-            Mint = "";
-            Alpine = "";
-            Manjaro = "";
-            Macos = "";
-            Linux = "";
-            Windows = "";
+            Arch = " ";
+            Artix = " ";
+            Debian = " ";
+            EndeavourOS = " ";
+            Fedora = " ";
+            NixOS = " ";
+            openSUSE = " ";
+            SUSE = " ";
+            Ubuntu = " ";
+            Raspbian = " ";
+            Gentoo = " ";
+            CentOS = " ";
+            Mint = " ";
+            Alpine = " ";
+            Manjaro = " ";
+            Macos = " ";
+            Linux = " ";
+            Windows = " ";
           };
         };
 
-        # Package version
-        package = {
-          format = "is [$symbol$version]($style) ";
-          symbol = " ";
-          style = "208 bold";
-          display_private = false;
-        };
-
-        # Language modules with versions
-        container = {
-          symbol = "⬢ ";
-          format = "via [$symbol]($style)";
-          style = "yellow dimmed";
-        };
-
-        python = {
-          symbol = " ";
-          format = "via [$symbol$version]($style) ";
-          style = "yellow";
-        };
-
-        nodejs = {
-          symbol = " ";
-          format = "via [$symbol$version]($style) ";
-          style = "green";
-        };
-
-        lua = {
-          symbol = " ";
-          format = "via [$symbol$version]($style) ";
-          style = "blue";
-        };
-
-        rust = {
-          symbol = " ";
-          format = "via [$symbol$version]($style) ";
-          style = "red";
-        };
-
-        java = {
-          symbol = " ";
-          format = "via [$symbol$version]($style) ";
-          style = "red";
-        };
-
-        c = {
-          symbol = " ";
-          format = "via [$symbol$version]($style) ";
-          style = "blue";
-        };
-
-        golang = {
-          symbol = " ";
-          format = "via [$symbol$version]($style) ";
-          style = "cyan";
-        };
-
-        docker_context = {
-          symbol = " ";
-          format = "via [$symbol]($style)";
-          style = "blue";
-        };
-
-        nix_shell = {
-          symbol = " ";
-          format = "via [$symbol]($style) ";
-          style = "blue";
-        };
-
         git_branch = {
-          symbol = " ";
+          symbol = " ";
           format = "on [$symbol$branch]($style) ";
           truncation_length = 4;
           truncation_symbol = "…/";
@@ -180,21 +159,18 @@ in
         git_status = {
           format = "[\\($all_status$ahead_behind\\)]($style) ";
           style = "bold green";
-          conflicted = "🏳";
-          up_to_date = " ";
-          untracked = " ";
+          conflicted = "󰞇 ";
+          up_to_date = "✓ ";
+          untracked = " ";
           ahead = "⇡\${count}";
           diverged = "⇕⇡\${ahead_count}⇣\${behind_count}";
           behind = "⇣\${count}";
-          stashed = " ";
-          modified = " ";
+          stashed = "󰏗 ";
+          modified = " ";
           staged = "[++\\($count\\)](green)";
-          renamed = " ";
-          deleted = " ";
+          renamed = " ";
+          deleted = " ";
         };
-
-        battery.disabled = true;
-        gcloud.disabled = true;
       };
     };
   };
