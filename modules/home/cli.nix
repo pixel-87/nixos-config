@@ -21,6 +21,7 @@ in
       zoxide = {
         enable = true;
         enableBashIntegration = true;
+        enableFishIntegration = true;
         enableZshIntegration = true;
         enableNushellIntegration = true;
         options = [ "--cmd cd" ]; # Replace cd with zoxide
@@ -56,6 +57,7 @@ in
       nix-index = {
         enable = true;
         enableBashIntegration = true;
+        enableFishIntegration = true;
         enableZshIntegration = true;
       };
 

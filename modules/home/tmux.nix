@@ -26,7 +26,7 @@ in
       # Enable mouse mode (scrolling, clicking tabs/panes, resizing)
       mouse = true;
 
-      terminal = "screen-256color";
+      terminal = "tmux-256color";
       escapeTime = 0; # Instant Esc key response, useful for vi keystuff
       historyLimit = 50000; # Generous scrollback buffer
 
@@ -34,6 +34,10 @@ in
       keyMode = "vi";
 
       extraConfig = ''
+        # Truecolor & undercurl support
+        set -ag terminal-overrides ",xterm-256color:RGB,alacritty:RGB"
+        set -as terminal-overrides ',*:Smulx=\E[4::%p1%dm'
+
         # --- Community Standard Keybindings ---
 
         bind | split-window -h -c "#{pane_current_path}"
