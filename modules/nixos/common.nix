@@ -23,8 +23,9 @@
     gc = {
       automatic = true;
       dates = "weekly";
-      options = "--delete-older-than 40d --optimise";
+      options = "--delete-older-than 40d";
     };
+    optimise.automatic = true;
   };
 
   # --- Boot --------------------------------------------------------------
