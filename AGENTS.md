@@ -10,7 +10,7 @@ lives in `modules/flake/`.
 | --- | --- | --- |
 | `laptop` | laptop | Hyprland GUI; Lanzaboote secure boot. Hostname is `nixos`, not `laptop`. |
 | `tungsten` | desktop | Hyprland GUI; systemd-boot. |
-| `lithium` | old desktop server | The only Kubernetes node (upstream `services.kubernetes`, **not k3s**). |
+| `lithium` | old desktop server | The only Kubernetes node (`services.k3s` via `modules/nixos/roles/k8s/k3s-server.nix`, default Flannel + Flux Operator). |
 | `silicon` | macOS, aarch64 | nix-darwin. |
 
 Hosts are registered in the `hosts` attrset in `modules/flake/hosts.nix`
@@ -52,9 +52,11 @@ human notes (including planned machines).
 
 - `system.stateVersion` is set once in the per-class common modules. Never
   change it.
-- lithium: upstream Kubernetes via `modules/nixos/roles/k8s/*`, Cilium CNI,
-  flannel disabled. The `services/k3s/` module dir and `k8s-backup/` are
-  history; don't copy from them into active config.
+- lithium: k3s via `modules/nixos/roles/k8s/k3s-server.nix` with default
+  Flannel, ServiceLB, Traefik, and local-path storage; Flux Operator is
+  auto-deployed via `modules/nixos/services/k3s/flux.nix`. The old upstream
+  `roles/k8s/{common,control-plane,worker}.nix` modules and `k8s-backup/` are
+  inactive history.
 - Secrets: `.sops.yaml` covers `k8s/*.secret.yaml` only. Never commit
   plaintext secrets.
 - nixpkgs is the channel tarball. Historically it was pinned to a fork
@@ -104,4 +106,4 @@ auto-merges when CI passes.
   (`nix flake check --no-build`, or `nix eval` on the specific
   configuration) before finishing.
 - Don't commit, push, or run `nixos-rebuild switch` unless asked.
-- Treat `k8s-backup/` and the legacy k3s modules as read-only.
+- Treat `k8s-backup/` as read-only.
