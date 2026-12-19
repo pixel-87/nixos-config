@@ -1,14 +1,28 @@
 _:
 
-let
-  fluxSystemPath = ../../../../k8s/flux-system;
-in
 {
-  # 1. Apply the Flux CRDs and controllers
-  environment.etc."rancher/k3s/server/manifests/00-flux-components.yaml".source =
-    "${fluxSystemPath}/gotk-components.yaml";
+  services.k3s.manifests = {
+    flux-operator = {
+      target = "00-flux-operator.yaml";
+      content = {
+        apiVersion = "helm.cattle.io/v1";
+        kind = "HelmChart";
+        metadata = {
+          name = "flux-operator";
+          namespace = "kube-system";
+        };
+        spec = {
+          chart = "oci://ghcr.io/controlplaneio-fluxcd/charts/flux-operator";
+          version = "0.65.0";
+          targetNamespace = "flux-system";
+          createNamespace = true;
+        };
+      };
+    };
 
-  # 2. Apply the Flux sync configuration to bootstrap the cluster
-  environment.etc."rancher/k3s/server/manifests/01-flux-sync-v2.yaml".source =
-    "${fluxSystemPath}/gotk-sync.yaml";
+    flux-instance = {
+      target = "01-flux-instance.yaml";
+      source = ../../../../k8s/flux-system/flux.yaml;
+    };
+  };
 }
